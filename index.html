@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHAYNET</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081521;color:white;font-family:Arial,sans-serif}
+header{padding:25px;text-align:center;font-size:27px;font-weight:bold;color:#32d6c3}
+main{padding:20px;text-align:center}
+.status{color:#9aabba;margin:25px}
+.power{width:155px;height:155px;border-radius:50%;border:5px solid #20bba9;background:#102d3c;color:#32d6c3;font-size:55px;margin:35px auto;display:grid;place-items:center}
+button{cursor:pointer}
+.server,.premium{background:#142b3b;border:1px solid #25465b;border-radius:15px;padding:18px;margin:15px 0;color:white}
+.ad{background:#1b3444;border:1px dashed #32bfae;border-radius:12px;padding:20px;margin-top:25px;color:#b8cbd5}
+nav{display:flex;justify-content:space-around;background:#102333;padding:18px;position:fixed;bottom:0;width:100%}
+nav button{background:none;border:0;color:#b8cbd5;font-size:14px}
+section{display:none}
+section.active{display:block}
+</style>
+</head>
+<body>
+<header>SHAYNET</header>
+<main>
+<section id="home" class="active">
+<h2>خوش آمدی 👋</h2>
+<p>اتصال امن با SHAYNET</p>
+<div class="status" id="status">هنوز متصل نشده‌ای</div>
+<button class="power" onclick="connect()">⏻</button>
+<div class="server">🌍 سرور انتخابی: <span id="server">انتخاب نشده</span></div>
+<div class="ad">تبلیغ ویژه<br>جایگاه تبلیغات SHAYNET</div>
+</section>
+<section id="locations">
+<h2>انتخاب سرور</h2>
+<button class="server" onclick="choose('آلمان')">🇩🇪 آلمان</button>
+<button class="server" onclick="choose('هلند')">🇳🇱 هلند</button>
+<button class="server" onclick="choose('فنلاند')">🇫🇮 فنلاند</button>
+</section>
+<section id="premium">
+<h2>SHAYNET PREMIUM 👑</h2>
+<div class="premium">بدون تبلیغات<br>امکانات ویژه<br>اشتراک ماهانه</div>
+<p>پرداخت در نسخه آینده فعال می‌شود.</p>
+</section>
+<section id="account">
+<h2>حساب کاربری</h2>
+<div class="server">عضویت SHAYNET</div>
+<p>نسخه آزمایشی 0.1</p>
+</section>
+</main>
+<nav>
+<button onclick="show('home')">خانه</button>
+<button onclick="show('locations')">سرورها</button>
+<button onclick="show('premium')">Premium</button>
+<button onclick="show('account')">حساب من</button>
+</nav>
+<script>
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function choose(name){
+document.getElementById('server').textContent=name;
+show('home');
+}
+function connect(){
+document.getElementById('status').textContent=
+'اتصال واقعی هنوز راه‌اندازی نشده است';
+}
+</script>
+</body>
+</html>
